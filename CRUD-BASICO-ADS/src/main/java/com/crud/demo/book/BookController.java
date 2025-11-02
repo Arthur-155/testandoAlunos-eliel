@@ -1,8 +1,5 @@
-package com.crud.demo.book.bookmain;
+package com.crud.demo.book;
 
-import com.crud.demo.book.BookDTO;
-import com.crud.demo.book.BookModel;
-import com.crud.demo.book.BookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,10 +17,9 @@ public class BookController {
 
 
     @GetMapping
-    public ResponseEntity<List<BookDTO.BookResponseDTO>> listarLivros(){
-       var list = bookService.findAll()
-               .stream().map(BookDTO.BookResponseDTO::from).toList();
-        return ResponseEntity.ok(list);
+    private ResponseEntity<List<BookModel>> listarLivros(){
+        List<BookModel> list = bookService.findAll();
+        return ResponseEntity.ok().body(list);
     }
 
     @PostMapping

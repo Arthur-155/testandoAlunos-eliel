@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.UuidGenerator;
 
 @Entity
-@Table(name = "user")
+@Table(name = "usuario")
 public class BookModel {
 
     @Id

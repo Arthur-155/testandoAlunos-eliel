@@ -7,7 +7,6 @@ public class BookDTO {
     private String nome;
     private String categoria;
 
-
     public BookModel transformaParaObjeto(){
         return new BookModel(nome, categoria);
     }
